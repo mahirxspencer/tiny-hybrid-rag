@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  offline-tests-and-hash-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install base package and test tools (no ONNX weights or runtime needed)
+        run: python -m pip install -e ".[dev]"
+
+      - name: Run offline unit and integration tests
+        run: python -m pytest -q
+
+      - name: Verify SQLite FTS5 is available
+        run: |
+          python - <<'PY'
+          import sqlite3
+          con = sqlite3.connect(":memory:")
+          con.execute("CREATE VIRTUAL TABLE t USING fts5(body)")
+          con.execute("INSERT INTO t(body) VALUES ('fts5 works')")
+          assert con.execute("SELECT bm25(t) FROM t WHERE t MATCH 'fts5'").fetchone()
+          print("SQLite", sqlite3.sqlite_version, "with FTS5")
+          PY
+
+      - name: Run hash-embedder benchmark smoke
+        run: |
+          tiny-rag bench --embedder hash --workdir .bench/ci --chunks 5000 --seed 1337 --out .bench/ci-results.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path(".bench/ci-results.json").read_text())
+          assert result["config"]["embedder"] == "hash"
+          assert result["corpus"]["chunks"] >= 5000
+          assert result["corpus"]["queries_negative"] > 0
+          assert result["memory_cap"]["all_ok"] is True
+          for mode in ("bm25", "dense", "hybrid"):
+              assert mode in result["modes"], mode
+              assert result["modes"][mode]["warm_latency"]["count"] > 0
+          print("CI hash smoke OK:", result["corpus"]["chunks"], "chunks")
+          PY
