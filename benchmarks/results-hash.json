@@ -1,0 +1,240 @@
+{
+  "schema": "tiny-rag-bench-v1",
+  "generated_at_utc": "2026-12-25T06:24:28+00:00",
+  "environment": {
+    "os": "Linux Mint 22.3",
+    "platform": "Linux-6.8.0-163-generic-x86_64-with-glibc2.39",
+    "kernel": "6.8.0-163-generic",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i5-4210U CPU @ 1.70GHz",
+    "logical_cpus": 4,
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "sqlite": "3.45.1",
+    "thread_env": 2
+  },
+  "config": {
+    "embedder": "hash",
+    "embedder_id": "hash:384:v1",
+    "model_name": null,
+    "threads": 2,
+    "chunk_config": {
+      "chunk_size": 900,
+      "overlap": 150,
+      "strategy": "sentence"
+    },
+    "embed_batch_size": 8,
+    "ingest_batch_chunks": 512,
+    "top_k": 10,
+    "candidate_k": 50,
+    "rrf_k": 60,
+    "warm_passes": 2,
+    "max_rss_mb": 1536
+  },
+  "corpus": {
+    "corpus_path": "corpus.jsonl",
+    "queries_path": "queries.jsonl",
+    "generated": true,
+    "generation_seconds": 3.1472217999998975,
+    "generated_info": {
+      "documents": 1336,
+      "chunks": 8002,
+      "queries": 288,
+      "target_chunks": 8000,
+      "query_types": {
+        "lexical": 246,
+        "negative": 12,
+        "semantic": 30
+      }
+    },
+    "documents": 1336,
+    "chunks": 8002,
+    "vectors": 8002,
+    "queries_total": 288,
+    "queries_answerable": 276,
+    "queries_negative": 12,
+    "queries_by_type": {
+      "lexical": 246,
+      "negative": 12,
+      "semantic": 30
+    }
+  },
+  "build": {
+    "seconds": 28.970259003999672,
+    "embedder_load_seconds": 1.0638000276230741e-05,
+    "peak_rss_mb": 59.6953125,
+    "stats": {
+      "batches": 16,
+      "chunks_added": 8002,
+      "chunks_removed": 0,
+      "chunks_reused": 0,
+      "chunks_total": 8002,
+      "docs_indexed": 1336,
+      "docs_seen": 1336,
+      "docs_skipped": 0,
+      "docs_total": 1336,
+      "vectors_added": 8002,
+      "vectors_removed": 0,
+      "vectors_repaired": 0,
+      "vectors_total": 8002
+    }
+  },
+  "disk": {
+    "sqlite_bytes": 17600512,
+    "dense_bytes": 3072768,
+    "total_bytes": 20673280,
+    "files": {
+      "dense.i8": 3072768,
+      "rag.sqlite3": 17600512
+    },
+    "sqlite_bytes_per_chunk": 2199.5141214696328,
+    "dense_bytes_per_vector": 384.0
+  },
+  "modes": {
+    "bm25": {
+      "quality": {
+        "mrr@10": 0.9245169082125605,
+        "ndcg@10": 0.9316638206786004,
+        "negative_queries": 12,
+        "positive_queries": 276,
+        "query_types": {
+          "lexical": 246,
+          "negative": 12,
+          "semantic": 30
+        },
+        "recall@10": 0.9528985507246377,
+        "recall@5": 0.9528985507246377
+      },
+      "open_seconds": 0.03462320900052873,
+      "peak_rss_mb": 49.19140625,
+      "cold_latency": {
+        "count": 288,
+        "max_ms": 471.790239,
+        "mean_ms": 40.531270041666666,
+        "min_ms": 0.935737,
+        "p50_ms": 38.9369925,
+        "p95_ms": 72.59250384999999,
+        "p99_ms": 115.39313609999995
+      },
+      "warm_latency": {
+        "count": 576,
+        "max_ms": 107.097041,
+        "mean_ms": 37.54348165625,
+        "min_ms": 0.623953,
+        "p50_ms": 37.740407000000005,
+        "p95_ms": 67.588349,
+        "p99_ms": 90.38653475
+      },
+      "cold_eviction": [
+        "rag.sqlite3",
+        "dense.i8"
+      ]
+    },
+    "dense": {
+      "quality": {
+        "mrr@10": 0.6646221532091097,
+        "ndcg@10": 0.7045404566589811,
+        "negative_queries": 12,
+        "positive_queries": 276,
+        "query_types": {
+          "lexical": 246,
+          "negative": 12,
+          "semantic": 30
+        },
+        "recall@10": 0.8333333333333334,
+        "recall@5": 0.7572463768115942
+      },
+      "open_seconds": 0.03391911400012759,
+      "peak_rss_mb": 58.4296875,
+      "cold_latency": {
+        "count": 288,
+        "max_ms": 365.817128,
+        "mean_ms": 21.59659118402778,
+        "min_ms": 6.369234,
+        "p50_ms": 19.023448000000002,
+        "p95_ms": 35.86152899999995,
+        "p99_ms": 50.30284339999995
+      },
+      "warm_latency": {
+        "count": 576,
+        "max_ms": 56.819505,
+        "mean_ms": 19.507593524305555,
+        "min_ms": 6.612926,
+        "p50_ms": 18.375877000000003,
+        "p95_ms": 32.29820975,
+        "p99_ms": 42.4339995
+      },
+      "cold_eviction": [
+        "rag.sqlite3",
+        "dense.i8"
+      ]
+    },
+    "hybrid": {
+      "quality": {
+        "mrr@10": 0.7757174488152749,
+        "ndcg@10": 0.8177102438193226,
+        "negative_queries": 12,
+        "positive_queries": 276,
+        "query_types": {
+          "lexical": 246,
+          "negative": 12,
+          "semantic": 30
+        },
+        "recall@10": 0.9528985507246377,
+        "recall@5": 0.8695652173913043
+      },
+      "open_seconds": 0.03307457300070382,
+      "peak_rss_mb": 61.0078125,
+      "cold_latency": {
+        "count": 288,
+        "max_ms": 805.387459,
+        "mean_ms": 68.04972355208332,
+        "min_ms": 11.688686,
+        "p50_ms": 60.3826025,
+        "p95_ms": 113.12127664999997,
+        "p99_ms": 155.21191565999996
+      },
+      "warm_latency": {
+        "count": 576,
+        "max_ms": 151.004442,
+        "mean_ms": 61.38684290625,
+        "min_ms": 10.768774,
+        "p50_ms": 59.953374,
+        "p95_ms": 102.41053825,
+        "p99_ms": 126.71866299999999
+      },
+      "cold_eviction": [
+        "rag.sqlite3",
+        "dense.i8"
+      ]
+    }
+  },
+  "memory_cap": {
+    "limit_mb": 1536,
+    "all_ok": true,
+    "peak_rss_mb_by_stage": {
+      "build": 59.6953125,
+      "bm25": 49.19140625,
+      "dense": 58.4296875,
+      "hybrid": 61.0078125
+    },
+    "rss_ok_by_stage": {
+      "build": true,
+      "bm25": true,
+      "dense": true,
+      "hybrid": true
+    }
+  },
+  "methodology": {
+    "isolation": "build and each query mode run in separate Python subprocesses",
+    "cold": "fresh worker process; best-effort POSIX_FADV_DONTNEED on index files before opening the store; first pass over all queries; includes lazy mmap and metadata warm-up on early queries",
+    "warm": "same process after one unmeasured full pass, then 2 measured full pass(es) over all queries",
+    "quality_rankings": "retrieval IDs from the cold pass; deterministic across passes",
+    "negative_queries": "included in latency passes; excluded from Recall/MRR/nDCG because they have no relevant chunk",
+    "os_cache_caveat": "POSIX_FADV_DONTNEED is best-effort and unprivileged; the OS page cache is not guaranteed empty",
+    "dense_similarity": "cosine over dequantized INT8 vectors, exact brute-force scan",
+    "bm25_score": "negated FTS5 bm25() score (higher is better)",
+    "rrf": "1 / (60 + rank), rank starts at 1",
+    "memory_cap_enforcement": "parent polls /proc/<pid>/status VmRSS every 50 ms and terminates a worker above max_rss_mb; each worker also reports peak ru_maxrss and the parent fails after writing results if any stage exceeded the cap"
+  }
+}
