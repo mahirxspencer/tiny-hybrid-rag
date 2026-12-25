@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "tiny-hybrid-rag"
 version = "0.1.0"
 description = "Memory-capped local hybrid retrieval with SQLite FTS5, INT8 mmap vectors, and RRF."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26,<3",

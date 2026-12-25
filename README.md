@@ -348,3 +348,7 @@ Coverage includes sentence/fixed chunking and overlap behavior, SHA-256 dedup, s
 - **Quantized cosine is approximate** (per-vector symmetric INT8); scores use the stored dequantized norm, and tests bound coordinate error at `scale / 2`.
 - **Cold runs are not guaranteed disk-cold.** Unprivileged `POSIX_FADV_DONTNEED` is best-effort, and OS page cache state, CPU frequency scaling, and background system load can change results between runs.
 - **BM25 queries use OR of all unique tokens.** This keeps recall broad for natural-language questions but can be slower than AND or stopword-filtered queries; on this run it was kept because filtering stopwords reduced measured BM25 quality and AND-only failed paraphrase queries entirely.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
